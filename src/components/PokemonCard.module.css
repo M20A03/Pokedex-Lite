@@ -225,3 +225,10 @@
     font-size: 0.78rem;
   }
 }
+
+/* Spatial sprite spotlight and responsive card entry. */
+@media(prefers-reduced-motion:no-preference){
+ @media(hover:hover) and (pointer:fine){.sprite{transition:scale .45s cubic-bezier(.2,.75,.25,1),filter .3s}.card:hover .sprite{scale:1.06;filter:drop-shadow(0 12px 10px #0004)}.catchBtn:active{scale:.94}}
+ @supports(animation-timeline:view()){.card{animation:pokedex-card-in linear both;animation-timeline:view();animation-range:entry 0% entry 75%}@keyframes pokedex-card-in{from{opacity:.7;translate:0 14px}to{opacity:1;translate:0 0}}}
+}
+@media(prefers-reduced-motion:reduce){.card,.sprite,.catchBtn{transition:none!important;animation:none!important}}
