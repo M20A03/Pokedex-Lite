@@ -288,3 +288,14 @@ body::after {
     opacity: 0;
   }
 }
+
+/* Keep the Pokédex usable at small widths and high zoom. */
+.app-container { min-width: 0; }
+:where(button, a, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: max(16px, 1em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .bg-video { display: none; }
+}
