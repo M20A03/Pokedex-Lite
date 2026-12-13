@@ -17,7 +17,7 @@ export default function Header({ showFavorites, onToggleFavorites, onOpenAuth, o
           onClick={() => onToggleFavorites(false)}
           role="button"
           tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onToggleFavorites(false)}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggleFavorites(false); } }}
           aria-label="Pokédex Lite Home"
         >
           <span className={styles.logoIcon} aria-hidden="true">◈</span>
@@ -35,7 +35,7 @@ export default function Header({ showFavorites, onToggleFavorites, onOpenAuth, o
             title="Open Command Palette (Cmd/Ctrl + K)"
             aria-label="Open Command Palette"
           >
-            <span className={styles.searchIcon} aria-hidden="true">🔍</span>
+            <svg className={styles.searchIcon} aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
             <span className={styles.searchTriggerText}>Search...</span>
             <kbd className={styles.kbdShortcut}>⌘K</kbd>
           </button>
