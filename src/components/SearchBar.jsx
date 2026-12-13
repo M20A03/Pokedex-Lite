@@ -11,7 +11,9 @@ export default function SearchBar({ onSearch, searchQuery = '', onOpenCommandPal
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSearch(value);
+    const query = value.trim();
+    setValue(query);
+    onSearch(query);
   };
 
   const handleClear = () => {
@@ -26,7 +28,7 @@ export default function SearchBar({ onSearch, searchQuery = '', onOpenCommandPal
         <span className={styles.searchIcon} aria-hidden="true">🔍</span>
         <input
           ref={inputRef}
-          type="text"
+          type="search"
           className={styles.input}
           placeholder="Search Pokémon by name or National Dex # (e.g. Pikachu, 25)..."
           value={value}
@@ -39,6 +41,7 @@ export default function SearchBar({ onSearch, searchQuery = '', onOpenCommandPal
           }}
           inputMode="search"
           enterKeyHint="search"
+          maxLength={100}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck="false"
